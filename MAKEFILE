@@ -1,0 +1,14 @@
+CC = gcc
+CFLAGS = -Wall -Wextra -std=c99 -O2 -Isrc
+TARGET = discrete_adventure
+SRCS = $(wildcard src/*.c src/engine/*.c src/game/*.c)
+
+all: $(TARGET)
+
+$(TARGET): $(SRCS)
+	$(CC) $(CFLAGS) $(SRCS) -o $(TARGET)
+
+clean:
+	rm -f $(TARGET) test_runner *.o
+
+.PHONY: all clean
