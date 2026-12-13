@@ -19,3 +19,26 @@ void sprite_draw_title_banner(const EngineConfig *cfg) {
     printf("============================================================================\n");
     printf("%s", ansi(cfg, "\033[0m"));
 }
+
+void sprite_blit_hero(Framebuffer *fb, i32 ox, i32 oy) {
+    static const char *hero[4] = {
+        "  [O]  ",
+        " /|#|\\ ",
+        "  / \\  ",
+        " _/ \\_ "
+    };
+    for (i32 r = 0; r < 4; ++r)
+        fb_draw_text(fb, ox, oy + r, hero[r], COL_YELLOW);
+}
+
+void sprite_blit_gate(Framebuffer *fb, i32 ox, i32 oy) {
+    static const char *gate[5] = {
+        "  /=====\\  ",
+        " ||  ^  || ",
+        " || | | || ",
+        " || |_| || ",
+        "=========== "
+    };
+    for (i32 r = 0; r < 5; ++r)
+        fb_draw_text(fb, ox, oy + r, gate[r], COL_CYAN);
+}
