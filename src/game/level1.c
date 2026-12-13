@@ -4,6 +4,7 @@
 #include <stdio.h>
 
 static void level1_puzzle1(GameState *state) {
+    
     printf("\n--- PUZZLE 1(Propositional Logic) ---\n");
     printf("Let P = 1 (True), Q = 0 (False), R = 1 (True).\n");
     printf("Evaluate: ((P -> Q) OR (NOT Q AND R))\n");
@@ -22,6 +23,7 @@ static void level1_puzzle1(GameState *state) {
             
         }
         
+        
         if (ans == 1) {
             printf(" [OK] Logic Lock clicks open!\n");
             state->puzzle_solved[0] = true;
@@ -37,6 +39,37 @@ static void level1_puzzle1(GameState *state) {
 }
 
 
+static void level1_puzzle2(GameState *state) {
+    printf("\n--- PUZZLE 2 (De Morgan's Law & Truth Rows) ---\n");
+    printf("By De Morgan's Law, NOT(A OR B) is equivalent to (NOT A AND NOT B).\n");
+    
+    printf("Across all 4 rows of (A,B), How many rows make NOT(A OR B) TRUE?\n");
+    
+    for (int tries = 0; tries < 2; ++tries) {
+        bool hint = false;
+        i32 ans = input_read_int(" Answer (0-4, or 'h'): ", &hint);
+        if (hint) {
+            state->hints_used++;
+            printf("  [Hint] Only when BOTH A=0 and B=0 is (NOT A AND NOT B) true.\n");
+            
+            tries--;
+            continue;
+            
+        }
+        if (ans == 1) {
+            printf(" [OK] De Morgan's Gate swings wide!\n");
+            state->puzzle_solved[1] = true;
+            state->puzzles_cleared++;
+            
+            return;
+        }
+        printf("  [X] Not quite. Try again.\n");
+    }
+    
+    printf("  [!] Gate forced open (correct answer: 1).\n");
+}
+
+
 void run_level_1(GameState *state, const EngineConfig *cfg) {
     state->current_level = 1;
     render_clear_screen(cfg);
@@ -46,16 +79,24 @@ void run_level_1(GameState *state, const EngineConfig *cfg) {
 
     printf("Q1: Three inscribed archways glow ahead. Which path do you take?\n");
     printf("  (a) The Conjunction Arch: steady, requiring every seal to hold true.\n");
+    
     printf("  (b) The Disjunction Arch:  bold, opening if even one torch burns.\n");
+    
     printf("  (c) The Implication Arch:  cunning, trading premise for consequence.\n");
     
     state->q_answers[0] = input_read_abc("  Your choice (a/b/c): ");
     level1_puzzle1(state);
 
     printf("\nQ2: A Sentinel asks what tool you carry into the inner hall:\n");
-    printf("  (a) The Truth Lantern: reveals hidden contradictions.\n");
-    printf("  (b) The Axiomatic Blade: cuts away redundant premises.\n");
-    printf("  (c) The Mirror of Duals : flips AND into OR at will.\n");
+    
+    printf(" (a) The Truth Lantern: reveals hidden contradictions.\n");
+    
+    printf(" (b) The Axiomatic Blade: cuts away redundant premises.\n");
+    
+    printf(" (c) The Mirror of Duals : flips AND into OR at will.\n");
+    
+    
     state->q_answers[1] = input_read_abc("  Your choice (a/b/c): ");
     state->chosen[0] = encode_choice_pair(state->q_answers[0], state->q_answers[1]);
+    level1_puzzle2(state);
 }
