@@ -42,3 +42,13 @@ void sprite_blit_gate(Framebuffer *fb, i32 ox, i32 oy) {
     for (i32 r = 0; r < 5; ++r)
         fb_draw_text(fb, ox, oy + r, gate[r], COL_CYAN);
 }
+
+void sprite_blit_level_emblem(Framebuffer *fb, i32 level, i32 ox, i32 oy) {
+    if (level == 1) {
+        fb_draw_text(fb, ox, oy,     "[P ^ Q]", COL_CYAN);
+        fb_draw_text(fb, ox, oy + 1, " LOGIC ", COL_YELLOW);
+    } else if (level == 2) {
+        fb_draw_text(fb, ox, oy,     "(A n B)", COL_GREEN);
+        fb_draw_text(fb, ox, oy + 1, "  SETS ", COL_YELLOW);
+    }
+}
