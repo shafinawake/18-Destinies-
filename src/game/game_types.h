@@ -29,15 +29,23 @@ typedef struct {
 static inline u8 encode_choice_pair(char first, char second) {
     u8 a = 0;
     u8 b = 0;
-
+    
     if (first >= 'a' && first <= 'c') {
         a = (u8)(first - 'a');
+        
+    } else if (first >= 'A' && first <= 'C') {
+        a = (u8)(first - 'A');
     }
+    
+
     if (second >= 'a' && second <= 'c') {
         b = (u8)(second - 'a');
+        
+    } else if (second >= 'A' && second <= 'C') {
+        b = (u8)(second - 'A');
     }
 
-    
+
     return (u8)(a * 3 + b + 1);
 }
 
