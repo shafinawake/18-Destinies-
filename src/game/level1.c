@@ -1,7 +1,32 @@
 #include "game/level1.h"
+#include "engine/framebuffer.h"
 #include "engine/input.h"
 #include "engine/renderer.h"
+#include "engine/sprites.h"
 #include <stdio.h>
+
+static void draw_level1_scene(const EngineConfig *cfg) {
+    Framebuffer fb;
+    fb_init(&fb, cfg->screen_width, 11);
+    fb_draw_box(&fb, 0, 0, fb.width, fb.height, COL_CYAN);
+    fb_draw_text(&fb, 3, 1, "LEVEL 1: THE GATES OF LOGIC [PROPOSITIONAL REALM]", COL_YELLOW);
+    
+    static const char *map[6] = {
+        
+        "########################",
+        "#..@....?....#....*....#",
+        "#............#.........#",
+        "#.....[P->Q]......[!]..#",
+        "#......................#",
+        "########################"
+    };
+    
+    fb_draw_tilemap(&fb, 4, 3, map, 6, COL_BLUE);
+    
+    sprite_blit_hero(&fb, 34, 4);
+    sprite_blit_gate(&fb, 54, 3);
+    render_present(&fb, cfg);
+}
 
 static void level1_puzzle1(GameState *state) {
     
@@ -73,14 +98,14 @@ static void level1_puzzle2(GameState *state) {
 void run_level_1(GameState *state, const EngineConfig *cfg) {
     state->current_level = 1;
     render_clear_screen(cfg);
-    printf("[LEVEL 1: THE GATES OF LOGIC]\n");
+    draw_level1_scene(cfg);
     
     printf("You stand before the twin Boolean Pillars guarding the Citadel.\n\n");
 
-    printf("Q1: Three inscribed archways glow ahead. Which path do you take?\n");
-    printf("  (a) The Conjunction Arch: steady, requiring every seal to hold true.\n");
+    printf("Q1: Three inscribed archways glow ahead. which path do you take?\n");
+    printf(" (a) The Conjunction Arch: steady, requiring every seal to hold true.\n");
     
-    printf("  (b) The Disjunction Arch:  bold, opening if even one torch burns.\n");
+    printf(" (b) The Disjunction Arch:  bold, opening if even one torch burns.\n");
     
     printf("  (c) The Implication Arch:  cunning, trading premise for consequence.\n");
     
@@ -89,9 +114,9 @@ void run_level_1(GameState *state, const EngineConfig *cfg) {
 
     printf("\nQ2: A Sentinel asks what tool you carry into the inner hall:\n");
     
-    printf(" (a) The Truth Lantern: reveals hidden contradictions.\n");
+    printf("(a) The Truth Lantern: reveals hidden contradictions.\n");
     
-    printf(" (b) The Axiomatic Blade: cuts away redundant premises.\n");
+    printf("(b) The Axiomatic Blade: cuts away redundant premises.\n");
     
     printf(" (c) The Mirror of Duals : flips AND into OR at will.\n");
     
@@ -99,4 +124,7 @@ void run_level_1(GameState *state, const EngineConfig *cfg) {
     state->q_answers[1] = input_read_abc("  Your choice (a/b/c): ");
     state->chosen[0] = encode_choice_pair(state->q_answers[0], state->q_answers[1]);
     level1_puzzle2(state);
+    
+    printf("\n>> Level 1 Complete! chosen1 = (%c & %c) -> code %u\n",
+           state->q_answers[0], state->q_answers[1], (unsigned)state->chosen[0]);
 }
