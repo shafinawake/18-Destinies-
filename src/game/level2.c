@@ -3,6 +3,38 @@
 #include "engine/renderer.h"
 #include <stdio.h>
 
+static void level2_puzzle3(GameState *state) {
+    printf("\n--- PUZZLE 3 (Inclusion-Exclusion Principle) ---\n");
+    printf("In a guild of scholars: |A| = 18 know Logic, |B| = 14 know Graphs,\n");
+    
+    printf("and |A n B| = 6 know both. What is |A U B|?\n");
+    
+    for (int tries = 0; tries < 2; ++tries) {
+        bool hint = false;
+        
+        i32 ans = input_read_int("  Answer (or 'h'): ", &hint);
+        
+        if (hint) {
+            state->hints_used++;
+            printf("  [Hint] |A U B| = |A| + |B| - |A n B| = 18 + 14 - 6.\n");
+            
+            tries--;
+            continue;
+            
+        }
+        if (ans == 26) {
+            printf("  [OK] Venn Fountain illuminates the bridge!\n");
+            state->puzzle_solved[2] = true;
+            state->puzzles_cleared++;
+            return;
+        }
+        printf("  [X] Incorrect. Check the overlap.\n");
+    }
+    
+    printf("  [!] Fountain forced open (correct answer: 26).\n");
+}
+
+
 void run_level_2(GameState *state, const EngineConfig *cfg) {
     state->current_level = 2;  /* start level 2 */
     render_clear_screen(cfg);
@@ -13,9 +45,14 @@ void run_level_2(GameState *state, const EngineConfig *cfg) {
 
 
     printf("Q3: Three shifting corridors surround the Venn Fountain. Which do you enter?\n");
+    
     printf("  (a) The Union Corridor:  gathers every clue from all halls.\n");
+    
     printf("  (b) The Intersection Vault:  narrow, keeping only shared truths.\n");
+    
     printf("  (c) The Complement Passage:  walks through everything left unseen.\n");
     
     state->q_answers[2] = input_read_abc("  Your choice (a/b/c): ");
+    level2_puzzle3(state);
+    
 }
