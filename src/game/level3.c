@@ -29,4 +29,11 @@ void run_level_3(GameState *state, const EngineConfig *cfg) {
     printf("  (c) A Complete Clique K_n  — links every tower directly to all others.\n");
     state->q_answers[5] = input_read_abc("  Your choice (a/b/c): ");
     state->chosen[2] = encode_choice_pair(state->q_answers[4], state->q_answers[5]);
+
+    puzzle_run_int(state, 5,
+        "PUZZLE 6 (Trees & Connectivity)",
+        "A connected citadel network has 15 watchtowers (vertices) and forms a Tree.\n"
+        "Exactly how many bridges (edges) must it contain?",
+        "Every tree with n vertices has exactly n - 1 edges.",
+        14);
 }
