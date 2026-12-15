@@ -55,4 +55,11 @@ void run_level_2(GameState *state, const EngineConfig *cfg) {
     state->q_answers[2] = input_read_abc("  Your choice (a/b/c): ");
     level2_puzzle3(state);
     
+
+    printf("\nQ4: A Pedestal offers one Set Relic for the Citadel ahead:\n");
+    printf("  (a) The Power-Set Prism:  multiplies possibilities by 2^n.\n");
+    printf("  (b) The Bijection Key:  maps every lock one-to-one.\n");
+    printf("  (c) The Empty-Set Cloak:  renders you invisible to guards.\n");
+    state->q_answers[3] = input_read_abc("  Your choice (a/b/c):  ");
+    state->chosen[1] = encode_choice_pair(state->q_answers[2], state->q_answers[3]);
 }
