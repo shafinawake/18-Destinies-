@@ -46,3 +46,14 @@ void render_divider(const EngineConfig *cfg, ColorId color) {
     if (cfg->ansi_color) printf("\033[0m");
     putchar('\n');
 }
+
+void render_hud(const GameState *state, const EngineConfig *cfg) {
+    if (cfg->ansi_color) printf("\033[1;33m");
+    printf("[PLAYER: %-12s | LVL: %d/4 | PUZZLES: %d/8 | HINTS: %d | CODES: %u,%u,%u,%u]\n",
+           state->player_name, state->current_level,
+           state->puzzles_cleared, state->hints_used,
+           (unsigned)state->chosen[0], (unsigned)state->chosen[1],
+           (unsigned)state->chosen[2], (unsigned)state->chosen[3]);
+    if (cfg->ansi_color) printf("\033[0m");
+}
+
