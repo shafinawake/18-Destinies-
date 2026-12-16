@@ -50,5 +50,21 @@ void sprite_blit_level_emblem(Framebuffer *fb, i32 level, i32 ox, i32 oy) {
     } else if (level == 2) {
         fb_draw_text(fb, ox, oy,     "(A n B)", COL_GREEN);
         fb_draw_text(fb, ox, oy + 1, "  SETS ", COL_YELLOW);
+    } else if (level == 3) {
+        fb_draw_text(fb, ox, oy,     "G=(V,E)", COL_MAGENTA);
+        fb_draw_text(fb, ox, oy + 1, " GRAPHS", COL_YELLOW);
+    } else if (level == 4) {
+        fb_draw_text(fb, ox, oy,     " C(n,k)", COL_YELLOW);
+        fb_draw_text(fb, ox, oy + 1, " COMBO ", COL_CYAN);
     }
+}
+
+void sprite_blit_crown(Framebuffer *fb, i32 ox, i32 oy) {
+    static const char *crown[3] = {
+        "  *  /\\  *  ",
+        " /\\/  \\/\\ ",
+        " [========] "
+    };
+    for (i32 r = 0; r < 3; ++r)
+        fb_draw_text(fb, ox, oy + r, crown[r], COL_YELLOW);
 }
