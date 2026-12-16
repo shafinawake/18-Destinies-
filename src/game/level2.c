@@ -35,6 +35,37 @@ static void level2_puzzle3(GameState *state) {
 }
 
 
+static void level2_puzzle4(GameState *state) {
+    printf("\n--- PUZZLE 4 (Power Set Cardinality) ---\n");
+    printf("A mystic rune set S = {alpha, beta, gamma, delta, epsilon} has |S| = 5.\n");
+    
+    printf("How many total subsets are in the power set P(S)?\n");
+    
+    for (int tries = 0; tries < 2; ++tries) {
+        
+        bool hint = false;
+        i32 ans = input_read_int("  Answer (or 'h'): ", &hint);
+        
+        if (hint) {
+            state->hints_used++;
+            printf("  [Hint] A set of size n has |P(S)| = 2^n subsets.\n");
+            tries--;
+            continue;
+        }
+        
+        if (ans == 32) {
+            printf("  [OK] All 32 subset runes align! Exit unlocked.\n");
+            state->puzzle_solved[3] = true;
+            state->puzzles_cleared++;
+            return;
+        }
+        
+        printf("  [X] Incorrect. Try again.\n");
+    }
+    printf("  [!] Seal cracked with penalty (correct answer: 32).\n");
+}
+
+
 void run_level_2(GameState *state, const EngineConfig *cfg) {
     state->current_level = 2;  /* start level 2 */
     render_clear_screen(cfg);
@@ -61,5 +92,9 @@ void run_level_2(GameState *state, const EngineConfig *cfg) {
     printf("  (b) The Bijection Key:  maps every lock one-to-one.\n");
     printf("  (c) The Empty-Set Cloak:  renders you invisible to guards.\n");
     state->q_answers[3] = input_read_abc("  Your choice (a/b/c):  ");
+    
     state->chosen[1] = encode_choice_pair(state->q_answers[2], state->q_answers[3]);
+    
+    level2_puzzle4(state);
+    
 }
