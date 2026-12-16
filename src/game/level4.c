@@ -1,4 +1,5 @@
 #include "game/level4.h"
+#include "game/puzzle_util.h"
 #include "engine/input.h"
 #include "engine/renderer.h"
 #include <stdio.h>
@@ -14,4 +15,12 @@ void run_level_4(GameState *state, const EngineConfig *cfg) {
     printf("  (b) The Combination Dial  — only the chosen subset matters.\n");
     printf("  (c) The Recurrence Pendulum — builds tomorrow from yesterday.\n");
     state->q_answers[6] = input_read_abc("  Your choice (a/b/c): ");
+
+    puzzle_run_int(state, 6,
+        "PUZZLE 7 (Pigeonhole Principle)",
+        "A chest holds gems of 7 distinct colors in total darkness.\n"
+        "What is the MINIMUM number of gems you must draw to guarantee\n"
+        "at least 2 gems of the SAME color?",
+        "With k = 7 colors (pigeonholes), you need k + 1 draws to guarantee a match.",
+        8);
 }
