@@ -23,4 +23,11 @@ void run_level_4(GameState *state, const EngineConfig *cfg) {
         "at least 2 gems of the SAME color?",
         "With k = 7 colors (pigeonholes), you need k + 1 draws to guarantee a match.",
         8);
+
+    printf("\nQ8: Before the XOR Altar awakens, declare your final oath:\n");
+    printf("  (a) Preserve the Axioms   — keep the Citadel's order eternal.\n");
+    printf("  (b) Rewrite the Calculus  — forge a brand-new logic for the realm.\n");
+    printf("  (c) Shatter the Paradox   — free every mind from fixed rules.\n");
+    state->q_answers[7] = input_read_abc("  Your choice (a/b/c): ");
+    state->chosen[3] = encode_choice_pair(state->q_answers[6], state->q_answers[7]);
 }
