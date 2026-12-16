@@ -13,12 +13,12 @@ static const EndingInfo ENDINGS[NUM_ENDINGS] = {
     { 10, "The Pigeonhole Oracle",       "Certainty",    "No secret can hide from your counting proofs—inevitability itself bends to your foresight." },
     { 11, "Lord of Permutations",        "Discipline",   "Sequence and ceremony reign supreme as you orchestrate the Citadel's grand clockwork." },
     { 12, "Sage of Combinations",        "Wisdom",       "Unburdened by order, you choose the finest council of scholars to guide the realm for centuries." },
-    { 13, "Ending 13 (WIP)", "TBD", "Pending." },
-    { 14, "Ending 14 (WIP)", "TBD", "Pending." },
-    { 15, "Ending 15 (WIP)", "TBD", "Pending." },
-    { 16, "Ending 16 (WIP)", "TBD", "Pending." },
-    { 17, "Ending 17 (WIP)", "TBD", "Pending." },
-    { 18, "Ending 18 (WIP)", "TBD", "Pending." }
+    { 13, "Weaver of Recurrences",       "Continuity",   "Each era builds inductively upon the last, turning the Citadel into a living Fibonacci monument." },
+    { 14, "The Contrapositive Knight",   "Valor",        "When direct assault fails, you prove victory from the reverse—and the shadow gates yield." },
+    { 15, "Alchemist of Modular Rings",  "Harmony",      "Cycle after cycle resolves in congruence; the Sanctum's chimes ring in eternal prime resonance." },
+    { 16, "Breaker of the Tautology",    "Rebellion",    "You shatter the rigid brass axioms, freeing the citizens to invent new theorems of their own." },
+    { 17, "The Parity Phantom",          "Mystery",      "Balanced on the razor edge of odd and even bits, you vanish into legend as the Citadel's ghost." },
+    { 18, "Grand Mathematician Supreme", "Ascension",    "Maximum XOR resonance and puzzle mastery align—you ascend as the immortal Steward of Discrete Truth!" }
 };
 
 const EndingInfo *endings_get(i32 ending_id) {
