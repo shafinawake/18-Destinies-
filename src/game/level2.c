@@ -1,7 +1,29 @@
 #include "game/level2.h"
+#include "engine/framebuffer.h"
 #include "engine/input.h"
 #include "engine/renderer.h"
+#include "engine/sprites.h"
 #include <stdio.h>
+
+static void draw_level2_scene(const EngineConfig *cfg) {
+    Framebuffer fb;
+    fb_init(&fb, cfg->screen_width, 11);
+    fb_draw_box(&fb, 0, 0, fb.width, fb.height, COL_GREEN);
+    fb_draw_text(&fb, 3, 1, "LEVEL 2: THE SET-THEORY LABYRINTH  [VENN REALM]", COL_YELLOW);
+    static const char *venn[6] = {
+        "   .-----.   .-----.   ",
+        "  /   A   \\ /   B   \\  ",
+        " |   12  ( 6 )   8   | ",
+        "  \\       / \\       /  ",
+        "   '-----'   '-----'   ",
+        "    |A U B| = ?        "
+    };
+    fb_draw_tilemap(&fb, 4, 3, venn, 6, COL_CYAN);
+    sprite_blit_hero(&fb, 38, 4);
+    fb_draw_text(&fb, 50, 4, "P(S) = 2^|S|", COL_MAGENTA);
+    fb_draw_text(&fb, 50, 6, "[SUBSET MAZE]", COL_GREEN);
+    render_present(&fb, cfg);
+}
 
 static void level2_puzzle3(GameState *state) {
     printf("\n--- PUZZLE 3 (Inclusion-Exclusion Principle) ---\n");
@@ -69,6 +91,7 @@ static void level2_puzzle4(GameState *state) {
 void run_level_2(GameState *state, const EngineConfig *cfg) {
     state->current_level = 2;  /* start level 2 */
     render_clear_screen(cfg);
+    draw_level2_scene(cfg);
     
     printf("[LEVEL 2: THE SET-THEORY LABYRINTH]\n");
     printf("Overlapping crystalline rings form a maze of subsets and intersections.\n");
@@ -97,4 +120,6 @@ void run_level_2(GameState *state, const EngineConfig *cfg) {
     
     level2_puzzle4(state);
     
+    printf("\n>> Level 2 Complete! chosen2 = (%c & %c) -> code %u\n",
+           state->q_answers[2], state->q_answers[3], (unsigned)state->chosen[1]);
 }
