@@ -1,4 +1,9 @@
 #include "game/endings_data.h"
+#include "game/ending_calc.h"
+#include "engine/framebuffer.h"
+#include "engine/renderer.h"
+#include "engine/sprites.h"
+#include <stdio.h>
 
 static const EndingInfo ENDINGS[NUM_ENDINGS] = {
     { 1,  "The Null-Set Wanderer",       "Equilibrium",  "Your choices cancel cleanly to zero; you step beyond the Citadel as a silent observer of pure axioms." },
@@ -24,4 +29,24 @@ static const EndingInfo ENDINGS[NUM_ENDINGS] = {
 const EndingInfo *endings_get(i32 ending_id) {
     if (ending_id < 1 || ending_id > NUM_ENDINGS) return &ENDINGS[0];
     return &ENDINGS[ending_id - 1];
+}
+
+void endings_render_screen(const GameState *state, const EngineConfig *cfg) {
+    const EndingInfo *e = endings_get(state->ending_id);
+    render_clear_screen(cfg);
+    Framebuffer fb;
+    fb_init(&fb, cfg->screen_width, 9);
+    fb_draw_box(&fb, 0, 0, fb.width, fb.height, COL_YELLOW);
+    char header[64];
+    snprintf(header, sizeof(header), "DESTINY UNLOCKED: ENDING #%d OF 18", e->id);
+    fb_draw_text(&fb, 4, 2, header, COL_CYAN);
+    fb_draw_text(&fb, 4, 4, e->title, COL_YELLOW);
+    char arch[48];
+    snprintf(arch, sizeof(arch), "Archetype: %s", e->archetype);
+    fb_draw_text(&fb, 4, 6, arch, COL_GREEN);
+    sprite_blit_crown(&fb, fb.width - 20, 3);
+    render_present(&fb, cfg);
+
+    printf("\n  EPILOGUE:\n  %s\n", e->epilogue);
+    ending_print_derivation(state);
 }

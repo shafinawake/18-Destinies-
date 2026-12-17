@@ -12,5 +12,6 @@ typedef struct {
 } EndingInfo;
 
 const EndingInfo *endings_get(i32 ending_id);
+void endings_render_screen(const GameState *state, const EngineConfig *cfg);
 
 #endif

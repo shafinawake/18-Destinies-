@@ -44,6 +44,10 @@ void sprite_blit_gate(Framebuffer *fb, i32 ox, i32 oy) {
 }
 
 void sprite_blit_level_emblem(Framebuffer *fb, i32 level, i32 ox, i32 oy) {
+    if (ox + 7 >= fb->width) {
+        ox = fb->width - 9;
+        oy = 7;
+    }
     if (level == 1) {
         fb_draw_text(fb, ox, oy,     "[P ^ Q]", COL_CYAN);
         fb_draw_text(fb, ox, oy + 1, " LOGIC ", COL_YELLOW);
