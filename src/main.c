@@ -19,18 +19,23 @@ static void init_game_state(GameState *state) {
     strcpy(state->player_name, "Adventurer");
 }
 
-static void apply_cli_flags(EngineConfig *cfg, int argc, char **argv) {
+static bool apply_cli_flags(EngineConfig *cfg, int argc, char **argv) {
     for (int i = 1; i < argc; ++i) {
+        if (strcmp(argv[i], "--help") == 0 || strcmp(argv[i], "-h") == 0) {
+            printf("Usage: discrete_adventure [--no-color] [--fast] [--no-log]\n");
+            return false;
+        }
         if (strcmp(argv[i], "--no-color") == 0) cfg->ansi_color = false;
         else if (strcmp(argv[i], "--fast") == 0) cfg->fast_mode = true;
         else if (strcmp(argv[i], "--no-log") == 0) cfg->save_log = false;
     }
+    return true;
 }
 
 int main(int argc, char **argv) {
     EngineConfig cfg;
     config_load(&cfg, "config.ini");
-    apply_cli_flags(&cfg, argc, argv);
+    if (!apply_cli_flags(&cfg, argc, argv)) return 0;
 
     bool playing = true;
     while (playing) {
@@ -75,3 +80,4 @@ int main(int argc, char **argv) {
     printf("\nThanks for playing Discrete Math Adventure!\n");
     return 0;
 }
+
