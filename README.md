@@ -39,7 +39,7 @@ Each level's 2 questions `(q_odd, q_even)` with options `a, b, c` map to base-3 
 - **Puzzle Mastery Tier**: `T = 0` (`<3` solved), `1` (`3..5` solved), or `2` (`6..8` solved)
 - **Final Ending ID**: `Ending = ((X + T) mod 18) + 1` — mathematically verified by `make test` to reach all 18 unique endings.
 
-## Team Contributions (60 Commits — 15 per Member)
+## Team Contributions
 - **Shafin Rahman(shafinawake) (Engine Lead)**: 15 commits — build system, `config.ini`, 2D framebuffer, ANSI renderer, input/time utilities, main loop.
 - **Ahmed Toha(toha0010) (Levels 1-2)**: 15 commits — `game_types.h`, Level 1 (Logic), Level 2 (Set Theory), tile-map scenes, docs.
 - **Shadman Labib(mdshadmanl4757-oss) (Levels 3-4)**: 15 commits — `puzzle_util`, Level 3 (Graph Theory), Level 4 (Combinatorics), hint polish, docs.
