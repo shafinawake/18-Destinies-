@@ -2,7 +2,15 @@
 #include "engine/input.h"
 #include "engine/renderer.h"
 #include "engine/sprites.h"
+#include "engine/time_util.h"
+#include "game/ending_calc.h"
+#include "game/endings_data.h"
 #include "game/game_types.h"
+#include "game/level1.h"
+#include "game/level2.h"
+#include "game/level3.h"
+#include "game/level4.h"
+#include "game/stats.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -15,22 +23,46 @@ int main(void) {
     EngineConfig cfg;
     config_load(&cfg, "config.ini");
 
-    GameState state;
-    init_game_state(&state);
+    bool playing = true;
+    while (playing) {
+        GameState state;
+        init_game_state(&state);
 
-    render_clear_screen(&cfg);
-    sprite_draw_title_banner(&cfg);
-    printf("\nEnter your adventurer name (press Enter for 'Adventurer'): ");
-    char name_buf[32];
-    if (input_read_line(name_buf, sizeof(name_buf)) && name_buf[0] != '\0') {
-        snprintf(state.player_name, sizeof(state.player_name), "%s", name_buf);
+        render_clear_screen(&cfg);
+        sprite_draw_title_banner(&cfg);
+        printf("\nEnter your adventurer name (Enter for 'Adventurer'): ");
+        char name_buf[32];
+        if (input_read_line(name_buf, sizeof(name_buf)) && name_buf[0] != '\0') {
+            snprintf(state.player_name, sizeof(state.player_name), "%s", name_buf);
+        }
+
+        run_level_1(&state, &cfg);
+        render_hud(&state, &cfg);
+        time_sleep_ms(&cfg, 250);
+
+        run_level_2(&state, &cfg);
+        render_hud(&state, &cfg);
+        time_sleep_ms(&cfg, 250);
+
+        run_level_3(&state, &cfg);
+        render_hud(&state, &cfg);
+        time_sleep_ms(&cfg, 250);
+
+        run_level_4(&state, &cfg);
+        render_hud(&state, &cfg);
+        time_sleep_ms(&cfg, 250);
+
+        ending_compute_state(&state);
+        endings_render_screen(&state, &cfg);
+        stats_print_summary(&state, &cfg);
+        if (cfg.save_log) stats_save_log(&state, "run_history.log");
+
+        printf("\nPlay again? (y/n): ");
+        char again[16];
+        if (!input_read_line(again, sizeof(again)) || (again[0] != 'y' && again[0] != 'Y')) {
+            playing = false;
+        }
     }
-
-    run_level_1(&state, &cfg);
-    render_hud(&state, &cfg);
-    time_sleep_ms(&cfg, 300);
-
-    run_level_2(&state, &cfg);
-    render_hud(&state, &cfg);
+    printf("\nThanks for playing Discrete Math Adventure!\n");
     return 0;
 }
