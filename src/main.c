@@ -19,9 +19,18 @@ static void init_game_state(GameState *state) {
     strcpy(state->player_name, "Adventurer");
 }
 
-int main(void) {
+static void apply_cli_flags(EngineConfig *cfg, int argc, char **argv) {
+    for (int i = 1; i < argc; ++i) {
+        if (strcmp(argv[i], "--no-color") == 0) cfg->ansi_color = false;
+        else if (strcmp(argv[i], "--fast") == 0) cfg->fast_mode = true;
+        else if (strcmp(argv[i], "--no-log") == 0) cfg->save_log = false;
+    }
+}
+
+int main(int argc, char **argv) {
     EngineConfig cfg;
     config_load(&cfg, "config.ini");
+    apply_cli_flags(&cfg, argc, argv);
 
     bool playing = true;
     while (playing) {
