@@ -1,2 +1,3 @@
 player=shaf choices=ab,ac,aa,aa codes=2,3,1,1 xor=1 puzzles=5 ending=3 score=500
 player=beep choices=bb,ca,ba,cc codes=5,7,4,9 xor=15 puzzles=7 ending=18 score=775
+player=shafinawake choices=ab,ab,aa,ac codes=2,2,1,3 xor=2 puzzles=7 ending=5 score=800
