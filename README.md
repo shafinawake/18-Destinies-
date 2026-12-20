@@ -48,5 +48,5 @@ Each level's 2 questions `(q_odd, q_even)` with options `a, b, c` map to base-3 
 ## Team Contributions
 - **Shafin Rahman(shafinawake) (Engine Lead)**: build system, `config.ini`, 2D framebuffer, ANSI renderer, input/time utilities, main loop.
 - **Ahmed Toha(toha0010) (Levels 1-2)**: `game_types.h`, Level 1 (Logic), Level 2 (Set Theory), tile-map scenes, docs.
-- **Shadman Labib(mdshadmanl4757-oss) (Levels 3-4)**: `puzzle_util`, Level 3 (Graph Theory), Level 4 (Combinatorics), hint polish, docs.
-- **Ifaz Morshed(ifaz1014) (Endings & QA)**: retro sprites, XOR ending engine, all 18 unique endings, stats log, unit test suite, docs.
+- **Ifaz Morshed(ifaz1014) (Levels 3-4)**: `puzzle_util`, Level 3 (Graph Theory), Level 4 (Combinatorics), hint polish, docs.
+- **Shadman Labib(mdshadmanl4757-oss) (Endings & QA)**: retro sprites, XOR ending engine, all 18 unique endings, stats log, unit test suite, docs.
