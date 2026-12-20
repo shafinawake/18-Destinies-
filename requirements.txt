@@ -1,0 +1,7 @@
+Project Requirements — 18 Destinies (C99 Terminal Adventure)
+============================================================
+1. ISO C99 Compiler: gcc or clang (macOS/Linux) or MinGW gcc (Windows)
+2. Build Tool: GNU Make (`make` or `mingw32-make`)
+3. Standard C99 Library only (<stdio.h>, <stdlib.h>, <stdint.h>, <stdbool.h>, <string.h>, <ctype.h>, <time.h>)
+
+No external third-party libraries are required.

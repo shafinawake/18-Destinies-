@@ -1,21 +1,29 @@
-# Text-Based Adventure Game (C)
+# 18 Destinies: Discrete Mathematics Text-Based Adventure Game (C99)
 
 An interactive 4-level C99 text-based adventure game with a custom retro 2D ANSI framebuffer engine inspired by [Falconerd/engine-from-scratch](https://github.com/Falconerd/engine-from-scratch).
 
-## Playing in macOS Terminal
+## Build & Run
 
-On macOS, open Terminal inside the cloned 18-Destinies- folder before running make.
+### macOS / Linux Terminal
+```sh
+cd 18-Destinies-
+make
+./discrete_adventure
+```
 
-Enter your name or press Return for **Adventurer**. Each level alternates a story choice with an integer puzzle, twice. Type one letter (`a`, `b`, or `c`) or the requested number and press Return. The maps are illustrations. Story choices set your ending codes, and every valid choice advances the story.
+### Windows (MinGW)
+```bat
+cd 18-Destinies-
+mingw32-make
+.\discrete_adventure.exe
+```
 
-Type `h` at a puzzle for a hint. It costs 25 score points once per puzzle and uses no attempt. A correct answer earns 125 points. After two wrong numbers the seal opens and the run continues. After Level 4, read your epilogue, ending calculation, and score. Enter `y` to restart or `n` to quit. Ctrl-D on an empty input line also exits.
+Enter your name or press Return for **Adventurer**. Each level alternates a story choice (`a`, `b`, or `c`) with an integer puzzle, twice. Type `h` at any puzzle for a hint (costs 25 score points once per puzzle and uses no attempt). A correct answer earns 125 points.
 
-For a quick playtest with plain terminal output and no history entry, run `./discrete_adventure --fast --no-color --no-log`. A normal completed run appends one line to `run_history.log` in the working folder.
+For a quick playtest with plain terminal output and no history entry, run `./discrete_adventure --fast --no-color --no-log`.
 
 <details>
-<summary>Playtest answers and a route to ending 18 (spoilers)</summary>
-
-Enter each item separately and press Return. Each row alternates choice, answer, choice, answer.
+<summary>Playtest answers and a route to Ending 18 (spoilers)</summary>
 
 | Level | Four entries | Math |
 | --- | --- | --- |
@@ -24,29 +32,23 @@ Enter each item separately and press Return. Each row alternates choice, answer,
 | 3 | `b`, `9`, `c`, `14` | Vertex degrees and tree edges |
 | 4 | `c`, `8`, `c`, `20` | Pigeonhole principle and combinations |
 
-The four choice codes are 1, 1, 6, and 9. Their XOR is 15. Solving all eight puzzles gives tier 2 and ending 18, **Grand Mathematician Supreme**.
-
+The four choice codes are 1, 1, 6, and 9 (`XOR = 15`). Solving all eight puzzles gives tier `T = 2` and **Ending 18: Grand Mathematician Supreme**.
 </details>
 
-## To run the game
-Go to your folder where you are keeping it then run the following commands 
-`cd 18-Destinies-`
-`mingw32-make`
-`.\discrete_adventure.exe`
-
-## Levels 1 & 2 Overview
-- **Level 1 :  The Gates of Logic**: Questions Q1 & Q2 (`a/b/c` -> `chosen1`) + Propositional Logic truth evaluation & De Morgan's Law puzzles.
-- **Level 2 :  The Set-Theory Labyrinth**: Questions Q3 & Q4 (`a/b/c` -> `chosen2`) + Inclusion-Exclusion (`|A U B|`) & Power-Set cardinality (`2^|S|`) puzzles.
+## Levels Overview
+- **Level 1 — The Gates of Logic**: Choices Q1 & Q2 (`chosen[0]`) + compound implication & De Morgan's Law puzzles.
+- **Level 2 — The Set-Theory Labyrinth**: Choices Q3 & Q4 (`chosen[1]`) + Inclusion-Exclusion (`|A U B| = 26`) & Power-Set (`2^5 = 32`) puzzles.
+- **Level 3 — The Graph Citadel**: Choices Q5 & Q6 (`chosen[2]`) + Handshaking Lemma (`2|E| = 18 -> 9`) & Tree Edge (`15 - 1 = 14`) puzzles.
+- **Level 4 — The Combinatorial Sanctum**: Choices Q7 & Q8 (`chosen[3]`) + Pigeonhole Principle (`7 + 1 = 8`) & Combinations (`C(6,3) = 20`) puzzles.
 
 ## Ending Formula (`1..18`)
-Each level's 2 questions `(q_odd, q_even)` with options `a, b, c` map to base-3 integer codes `chosen_k = (q_odd * 3 + q_even) + 1` in `{1..9}`.
-
-- **Bitwise XOR Signature**: `X = (chosen1 ^ chosen2 ^ chosen3 ^ chosen4)` (spans `0..15`)
+Each level's 2 choices `(u, v)` map bijectively to base-3 codes `C = 3u + v + 1` in `{1..9}`:
+- **Bitwise XOR Signature**: `X = chosen1 ^ chosen2 ^ chosen3 ^ chosen4` (`0..15`)
 - **Puzzle Mastery Tier**: `T = 0` (`<3` solved), `1` (`3..5` solved), or `2` (`6..8` solved)
-- **Final Ending ID**: `Ending = ((X + T) mod 18) + 1` — mathematically verified by `make test` to reach all 18 unique endings.
+- **Final Ending ID**: `Ending = ((X + T) mod 18) + 1` — verified across all 59,049 trajectories in `tests/test_game.c`.
 
-## Team Contributions
-- **Shafin Rahman(shafinawake) (Engine Lead)**: build system, `config.ini`, 2D framebuffer, ANSI renderer, input/time utilities, main loop.
-- **Ahmed Toha(toha0010) (Levels 1-2)**: `game_types.h`, Level 1 (Logic), Level 2 (Set Theory), tile-map scenes, docs.
-- **Ifaz Morshed(ifaz1014) (Levels 3-4)**: `puzzle_util`, Level 3 (Graph Theory), Level 4 (Combinatorics), hint polish, docs.
-- **Shadman Labib(mdshadmanl4757-oss) (Endings & QA)**: retro sprites, XOR ending engine, all 18 unique endings, stats log, unit test suite, docs.
+## Team Contributions (Section 04, Group 08)
+- **Shafin Rahman (`shafinawake`) — Engine Lead (ID: 2233146642)**: Build system, `config`, 2D ANSI framebuffer, renderer, safe input/time utilities, main game loop.
+- **Osama Ahmed Toha (`toha0010`) — Shared State & Levels 1–2 (ID: 2533395642)**: `game_types.h` (`GameState` & base-3 choice encoder), Level 1 (Logic), Level 2 (Set Theory), tile-map scenes, docs.
+- **Musaddeq Ifaz Morshed (`ifaz1014`) — Puzzle Engine & Levels 3–4 (ID: 2621675642)**: `puzzle_util`, Level 3 (Graph Theory), Level 4 (Combinatorics), hint handling, docs.
+- **Md Shadman Labib (`mdshadmanl4757-oss`) — Endings, Art & QA (ID: 2533570025)**: Retro sprites, bitwise XOR ending engine, all 18 unique endings, score/run log, automated unit test suite.
