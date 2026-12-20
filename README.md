@@ -1,4 +1,4 @@
-# Discrete Mathematics: Text-Based Adventure Game (C)
+# Text-Based Adventure Game (C)
 
 An interactive 4-level C99 text-based adventure game with a custom retro 2D ANSI framebuffer engine inspired by [Falconerd/engine-from-scratch](https://github.com/Falconerd/engine-from-scratch).
 
