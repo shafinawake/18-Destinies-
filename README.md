@@ -28,6 +28,12 @@ The four choice codes are 1, 1, 6, and 9. Their XOR is 15. Solving all eight puz
 
 </details>
 
+## To run the game
+Go to your folder where you are keeping it then run the following commands 
+`cd 18-Destinies-`
+`mingw32-make`
+`.\discrete_adventure.exe`
+
 ## Levels 1 & 2 Overview
 - **Level 1 :  The Gates of Logic**: Questions Q1 & Q2 (`a/b/c` -> `chosen1`) + Propositional Logic truth evaluation & De Morgan's Law puzzles.
 - **Level 2 :  The Set-Theory Labyrinth**: Questions Q3 & Q4 (`a/b/c` -> `chosen2`) + Inclusion-Exclusion (`|A U B|`) & Power-Set cardinality (`2^|S|`) puzzles.
@@ -40,7 +46,7 @@ Each level's 2 questions `(q_odd, q_even)` with options `a, b, c` map to base-3 
 - **Final Ending ID**: `Ending = ((X + T) mod 18) + 1` — mathematically verified by `make test` to reach all 18 unique endings.
 
 ## Team Contributions
-- **Shafin Rahman(shafinawake) (Engine Lead)**: 15 commits — build system, `config.ini`, 2D framebuffer, ANSI renderer, input/time utilities, main loop.
-- **Ahmed Toha(toha0010) (Levels 1-2)**: 15 commits — `game_types.h`, Level 1 (Logic), Level 2 (Set Theory), tile-map scenes, docs.
-- **Shadman Labib(mdshadmanl4757-oss) (Levels 3-4)**: 15 commits — `puzzle_util`, Level 3 (Graph Theory), Level 4 (Combinatorics), hint polish, docs.
-- **Ifaz Morshed(ifaz1014) (Endings & QA)**: 15 commits — retro sprites, XOR ending engine, all 18 unique endings, stats log, unit test suite, docs.
+- **Shafin Rahman(shafinawake) (Engine Lead)**: build system, `config.ini`, 2D framebuffer, ANSI renderer, input/time utilities, main loop.
+- **Ahmed Toha(toha0010) (Levels 1-2)**: `game_types.h`, Level 1 (Logic), Level 2 (Set Theory), tile-map scenes, docs.
+- **Shadman Labib(mdshadmanl4757-oss) (Levels 3-4)**: `puzzle_util`, Level 3 (Graph Theory), Level 4 (Combinatorics), hint polish, docs.
+- **Ifaz Morshed(ifaz1014) (Endings & QA)**: retro sprites, XOR ending engine, all 18 unique endings, stats log, unit test suite, docs.
